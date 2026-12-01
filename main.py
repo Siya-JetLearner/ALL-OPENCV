@@ -1,104 +1,74 @@
-#filled rectangle
 import cv2
+import numpy as np
 
-image = cv2.imread("pika.png")
+# Load your own image
+image = cv2.imread("my_image.jpg")
 
-start_point = (10,10)
-end_point = (245,110)
+if image is None:
+    print("Error: Image not found!")
+    exit()
 
+# 1. ADDITION
+added = cv2.add(image, 50)
+cv2.imshow("Addition", added)
 
-color = (1 , 0, 255)
+# 2. SUBTRACTION
+subtracted = cv2.subtract(image, 50)
+cv2.imshow("Subtraction", subtracted)
 
-thickness = -5
+# 3. RESIZING
+resized = cv2.resize(image, (300, 300))
+cv2.imshow("Resized Image", resized)
 
-image = cv2.rectangle(image , start_point , end_point , color ,thickness)
+# 4. EROSION
+kernel3 = np.ones((3, 3), np.uint8)
+kernel5 = np.ones((5, 5), np.uint8)
+kernel7 = np.ones((7, 7), np.uint8)
 
-cv2.imshow("image" , image)
+erosion3 = cv2.erode(image, kernel3, iterations=1)
+erosion5 = cv2.erode(image, kernel5, iterations=1)
+erosion7 = cv2.erode(image, kernel7, iterations=1)
 
+cv2.imshow("Erosion 3x3", erosion3)
+cv2.imshow("Erosion 5x5", erosion5)
+cv2.imshow("Erosion 7x7", erosion7)
 
+# 5. GAUSSIAN BLUR
+gaussian = cv2.GaussianBlur(image, (5, 5), 0)
+cv2.imshow("Gaussian Blur", gaussian)
 
+# 6. MEDIAN BLUR
+median = cv2.medianBlur(image, 7)
+cv2.imshow("Median Blur", median)
 
+# 7. BILATERAL FILTER
+bilateral = cv2.bilateralFilter(image, 9, 75, 75)
+cv2.imshow("Bilateral Filter", bilateral)
 
-#rectangle
+# 8. BORDERING
+border = cv2.copyMakeBorder(
+    image,
+    30, 30, 30, 30,
+    cv2.BORDER_CONSTANT,
+    value=(0, 255, 0)
+)
 
+cv2.imshow("Bordered Image", border)
 
-image = cv2.imread("pika.png")
+# SAVE ALL RESULTS
+cv2.imwrite("addition.jpg", added)
+cv2.imwrite("subtraction.jpg", subtracted)
+cv2.imwrite("resized.jpg", resized)
+cv2.imwrite("erosion3.jpg", erosion3)
+cv2.imwrite("erosion5.jpg", erosion5)
+cv2.imwrite("erosion7.jpg", erosion7)
+cv2.imwrite("gaussian.jpg", gaussian)
+cv2.imwrite("median.jpg", median)
+cv2.imwrite("bilateral.jpg", bilateral)
+cv2.imwrite("border.jpg", border)
 
-start_point = (10,10)
-end_point = (245,110)
-
-
-color = (1 , 0, 255)
-
-thickness = 5
-
-image = cv2.rectangle(image , start_point , end_point , color ,thickness)
-
-cv2.imshow("image" , image)
-
-
-
-
-#line
-image = cv2.imread("pika.png")
-
-start_point = (0,0)
-end_point = (5,10)
-
-
-color = (1 , 0, 255)
-
-thickness = 5
-
-image = cv2.line(image , start_point , end_point , color ,thickness)
-
-cv2.imshow("image" , image)
-
-
-
-
-
-#circle
-image = cv2.imread("pika.png")
-
-center_coordinates = (100,50)
-radius = 15
-color = (0,0,255)
-thickness = 2
-
-image = cv2.circle(image , center_coordinates , radius , color ,thickness)
-
-cv2.imshow("image" , image)
-
-
-# filled circle
-image = cv2.imread("pika.png")
-
-center_coordinates = (100,50)
-radius = 15
-color = (0,0,255)
-thickness = -2
-
-image = cv2.circle(image , center_coordinates , radius , color ,thickness)
-
-cv2.imshow("image" , image)
-
-
-
-
-
-#text
-image = cv2.imread("pika.png")
-
-font = cv2.FONT_HERSHEY_SIMPLEX
-org = (50,50)
-fontScale = 1
-color = (0,0,255)
-thickness = 2
-
-image = cv2.putText(image ,'Opencv', font , fontScale, org , color ,thickness, cv2.LINE_AA)
-
-cv2.imshow("image" , image)
-
-cv2.waitKey()
+# CLOSE WINDOWS
+cv2.waitKey(0)
 cv2.destroyAllWindows()
+
+print("All image manipulations completed!")
